@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Automator - Auto Fill Google Forms</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated red glow background */
+    .bg-glow {
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 40%, rgba(213,0,0,0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 60%, rgba(255,23,68,0.06) 0%, transparent 50%);
+      animation: glowMove 8s ease-in-out infinite alternate;
+      z-index: -1;
+    }
+
+    @keyframes glowMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-5%, -3%); }
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 60px 0 40px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(255,23,68,0.1);
+      border: 1px solid rgba(255,23,68,0.3);
+      border-radius: 20px;
+      font-size: 12px;
+      color: #ff5252;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #ff1744, #ff5252);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #888;
+      max-width: 500px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    /* CTA Buttons */
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d50000, #ff1744);
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(255,23,68,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255,23,68,0.4);
+    }
+
+    .btn-secondary {
+      background: #1a1a1a;
+      color: #ccc;
+      border: 1px solid #333;
+    }
+    .btn-secondary:hover {
+      background: #222;
+      border-color: #ff1744;
+      color: #fff;
+    }
+
+    .btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Features */
+    .features {
+      padding: 60px 0;
+    }
+
+    .features h2 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 40px;
+    }
+
+    .features h2 span {
+      color: #ff1744;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: #111;
+      border: 1px solid #1f1f1f;
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: #ff1744;
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255,23,68,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 18px;
+    }
+
+    .feature-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.5;
+    }
+
+    /* Install Steps */
+    .install {
+      padding: 60px 0;
+    }
+
+    .install h2 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 40px;
+    }
+
+    .install h2 span { color: #ff1744; }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: #111;
+      border: 1px solid #1f1f1f;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d50000, #ff1744);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .step-text h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step-text p {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.5;
+    }
+
+    .step-text code {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #ff5252;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 0 30px;
+      border-top: 1px solid #1a1a1a;
+      margin-top: 40px;
+    }
+
+    .footer p {
+      font-size: 13px;
+      color: #555;
+    }
+
+    .footer a {
+      color: #ff1744;
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 15px; }
+      .cta-group { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-badge">Chrome Extension</div>
+      <h1>Stop typing. <br>Start <span>auto-filling.</span></h1>
+      <p>Save your info once, fill any Google Form in one click. Built for students tired of filling attendance forms daily.</p>
+
+      <div class="cta-group">
+        <a href="https://github.com/nick0410/form-automator/archive/refs/heads/main.zip" class="btn btn-primary">
+          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          Download Extension
+        </a>
+        <a href="https://github.com/nick0410/form-automator" class="btn btn-secondary" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+      <h2>Why use <span>Form Automator?</span></h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">F</div>
+          <h3>Scan Form</h3>
+          <p>Auto-detects all questions and their types — text, checkbox, radio, dropdown.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">S</div>
+          <h3>Save Once</h3>
+          <p>Enter your details once. They stay saved across sessions until you change them.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">Z</div>
+          <h3>One-Click Fill</h3>
+          <p>Open any Google Form, click fill, done. All fields populated instantly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">M</div>
+          <h3>Smart Matching</h3>
+          <p>Partial text matching — "Roll No" matches "Enter your Roll Number" automatically.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Install Steps -->
+    <div class="install">
+      <h2>Install in <span>30 seconds</span></h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h3>Download</h3>
+            <p>Click the <strong>Download Extension</strong> button above. A ZIP file will download.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h3>Extract the ZIP</h3>
+            <p>Right-click the downloaded file and extract it to any folder.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h3>Open Chrome Extensions</h3>
+            <p>Go to <code>chrome://extensions</code> in your browser. Turn ON <strong>Developer mode</strong> (top-right).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">
+            <h3>Load the extension</h3>
+            <p>Click <strong>"Load unpacked"</strong> and select the extracted folder (the one with manifest.json inside).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-text">
+            <h3>Done! Start filling forms</h3>
+            <p>Open a Google Form, click the extension icon, scan, fill your values, and hit fill!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Made by <a href="https://github.com/nick0410" target="_blank">nick0410</a> | Free and open source</p>
+    </div>
+  </div>
+</body>
+</html>
