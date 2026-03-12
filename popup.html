@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Automator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1> Form Automator</h1>
+    <p class="subtitle">Save once, fill forever!</p>
+
+    <div id="status-bar" class="status-bar hidden"></div>
+
+    <div class="section">
+      <h2>Your Saved Fields</h2>
+      <div id="fields-list" class="fields-list">
+        <p class="empty-msg">No fields saved yet. Add one below!</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Add New Field</h2>
+      <div class="form-group">
+        <label for="field-label">Question Text (or part of it)</label>
+        <input type="text" id="field-label" placeholder="e.g. Roll No, Full Name, Mobile">
+      </div>
+      <div class="form-group">
+        <label for="field-value">Your Answer</label>
+        <input type="text" id="field-value" placeholder="e.g. 2205XXX, Nikhilesh, 9876...">
+      </div>
+      <button id="add-btn" class="btn btn-add">+ Add Field</button>
+    </div>
+
+    <hr>
+
+    <div class="actions">
+      <button id="scan-btn" class="btn btn-scan">SCAN FORM</button>
+      <button id="fill-btn" class="btn btn-fill">FILL FORM NOW</button>
+      <button id="clear-btn" class="btn btn-clear">CLEAR ALL</button>
+    </div>
+
+    <p class="footer">Open a Google Form → Scan → Fill values → Fill Form!</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

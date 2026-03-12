@@ -1,0 +1,5 @@
+/* Visual feedback when form is being filled */
+@keyframes formAutomatorHighlight {
+  0% { box-shadow: 0 0 0 2px rgba(124, 77, 255, 0.6); }
+  100% { box-shadow: 0 0 0 0px rgba(124, 77, 255, 0); }
+}

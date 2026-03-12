@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Form Automator",
+  "version": "1.0",
+  "description": "Save your info once, auto-fill Google Forms instantly. No more typing the same attendance details again and again!",
+  "permissions": ["storage", "activeTab"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://docs.google.com/forms/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ]
+}
